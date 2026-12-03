@@ -1,5 +1,5 @@
 # Roadmap
-1. Install dependencies and validate Expo compatibility.
+1. ~~Install dependencies and validate Expo compatibility.~~ Done in 0.5.1.
 2. Configure EAS and compile Android preview APK.
 3. Test on physical Android device; fix defects.
 4. Add automated conversion and integration tests.

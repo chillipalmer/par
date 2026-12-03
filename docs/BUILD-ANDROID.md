@@ -1,18 +1,39 @@
-# Build Par for Android
+# Try Par on a phone
 
-Install Node.js 22, extract this project, and open a terminal in par-mobile.
+There are two ways. Start with Expo Go: it needs no accounts and takes a few minutes.
+
+## Option 1: Expo Go (quickest, Android or iPhone)
+
+Expo Go is a free app that runs Par straight from your computer while you develop it.
+
+1. On your phone, install **Expo Go** from Google Play or the App Store. It must be the current version, because this project uses Expo SDK 58 and Expo Go only runs the latest SDK.
+2. On your computer, install [Node.js](https://nodejs.org) 22.13 or newer (the "LTS" download is fine).
+3. In a terminal, in this project's folder (the one with `package.json`):
+
+   ```sh
+   npm install
+   npx expo start
+   ```
+
+4. A QR code appears. On Android, scan it from inside Expo Go. On iPhone, scan it with the Camera app.
+
+Your phone and computer must be on the same Wi-Fi. If they can't see each other (office or hotel Wi-Fi), stop it and run `npx expo start --tunnel` instead.
+
+Notes for Expo Go: rate alerts appear as local notifications, which Expo Go supports. Par stops when you close Expo Go or the terminal.
+
+## Option 2: an installable Android app (APK)
+
+This builds a real app on Expo's servers that you can keep on the phone without a computer running. It needs a free Expo account.
 
 ```sh
 npm install
-npx expo install --fix
 npx eas-cli@latest login
-npx eas-cli@latest build:configure
 npx eas-cli@latest build --platform android --profile preview
 ```
 
-Create a free Expo account if needed. Accept Android signing key generation if prompted. The preview profile requests an APK rather than an AAB. Download the APK from the completed build page, open it on Android and approve installation from that source if prompted.
+The first time, EAS asks to link the project to your account and to create an Android signing key: accept both, and let EAS store the key (don't commit it to this repository). When the build finishes, open its link on your Android phone, download the APK, and allow installing from that source if asked.
 
-Optional GitHub workflow: first complete an interactive EAS build to link the project and configure signing. Commit the resulting app configuration and lockfile. Push the contents of par-mobile to the repository root, add an EXPO_TOKEN repository secret, then run Build Par Android APK from Actions. Do not commit credentials.
+There is no GitHub Actions build yet. One can be added later; it would need an `EXPO_TOKEN` repository secret.
 
 ## Device acceptance checks
 - Edit each currency and check equivalent amounts and inverse rates.
@@ -23,4 +44,7 @@ Optional GitHub workflow: first complete an interactive EAS build to link the pr
 - Create a rate alert and check notification permissions and delivery while open.
 - Check dark mode, keyboard, safe areas and touch gestures.
 
-Background alerts are not implemented. This project has not been compiled or device-tested in the current environment: npm registry access failed and Android SDK/Gradle are unavailable. The workflow is untested and requires Expo credentials and initial project setup.
+Background alerts are not implemented.
+
+## What has been checked
+On 2026-12-03, in a cloud environment: dependencies install cleanly on Expo SDK 58, `npx expo install --check` reports them aligned, the JavaScript bundles for Android and iOS build without errors, and `npx expo prebuild --platform android` generates the native project. A full native Android compile and on-device testing have not been done yet: the Android SDK download was blocked in that environment.
