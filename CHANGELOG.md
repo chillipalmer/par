@@ -1,0 +1,6 @@
+# Changelog
+- 0.5.0: Expo shell, native location, storage, haptics and local notifications; consolidated web and mobile source package.
+- 0.4: rate alerts while open, drag ordering, expanded country mapping.
+- 0.3: historical charts and PWA packaging.
+- 0.2: rate fetching, saved preferences, offline cache and location suggestions.
+- 0.1: interactive multi-currency prototype.
