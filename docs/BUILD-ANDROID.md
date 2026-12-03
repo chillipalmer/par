@@ -33,7 +33,20 @@ npx eas-cli@latest build --platform android --profile preview
 
 The first time, EAS asks to link the project to your account and to create an Android signing key: accept both, and let EAS store the key (don't commit it to this repository). When the build finishes, open its link on your Android phone, download the APK, and allow installing from that source if asked.
 
-There is no GitHub Actions build yet. One can be added later; it would need an `EXPO_TOKEN` repository secret.
+## Option 3: build from GitHub (no computer needed)
+
+This does the same build as Option 2, started from GitHub. You can do it all from a phone browser.
+
+One-time setup:
+1. Sign in at [expo.dev](https://expo.dev), open your account settings, go to **Access tokens**, and create a token. Copy it.
+2. On GitHub, open this repository, then **Settings → Secrets and variables → Actions → New repository secret**. Name it `EXPO_TOKEN` and paste the token.
+
+Each build:
+1. Open the **Actions** tab, choose **Build Android app**, then **Run workflow**.
+2. When the run finishes (about two minutes), open it. Its summary has a link to the build on expo.dev.
+3. Open that link on your Android phone. When the build is done, tap **Install** and allow installing from that source if asked.
+
+The first run creates the Expo project and the Android signing key in your Expo account. Expo keeps the key, so later builds install as updates over the earlier one.
 
 ## Device acceptance checks
 - Edit each currency and check equivalent amounts and inverse rates.
