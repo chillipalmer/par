@@ -48,6 +48,19 @@ Each build:
 
 The first run creates the Expo project and the Android signing key in your Expo account. Expo keeps the key, so later builds install as updates over the earlier one.
 
+## Option 4: build from Expo's website (free, no GitHub minutes)
+
+Uses Expo's free plan (up to 15 Android builds a month) and doesn't use GitHub Actions at all.
+
+One-time setup, on expo.dev:
+1. Open your project, **par-currency**, then **GitHub** in the project menu (Project settings). Tap **Install GitHub app** (or **Connect**), allow it, and choose the **par** repository.
+2. If asked, also connect your GitHub account under your Expo account settings → **Connections**.
+
+Each build:
+1. On the project's **Builds** page, tap **Build from GitHub**.
+2. Choose branch **main**, platform **Android**, profile **preview**, and start it.
+3. When it finishes, open the build and tap **Install**.
+
 ## Device acceptance checks
 - Edit each currency and check equivalent amounts and inverse rates.
 - Add, remove, reorder currencies; restart and verify persistence.

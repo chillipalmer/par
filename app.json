@@ -2,6 +2,7 @@
   "expo": {
     "name": "Par",
     "slug": "par-currency",
+    "owner": "chillipalmer86",
     "version": "0.5.1",
     "icon": "./assets/icon.png",
     "ios": {
@@ -18,6 +19,11 @@
         }
       ],
       "expo-notifications"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2b62bcb7-70c4-48cb-a1c4-13ddd93c2b60"
+      }
+    }
   }
 }
